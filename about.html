@@ -66,9 +66,7 @@
     display: flex; align-items: center; gap: 14px;
     padding: 14px 16px; margin-bottom: 10px;
     text-decoration: none; color: inherit;
-    transition: transform .15s, background .15s;
   }
-  a.card:active { transform: scale(.98); background: rgba(218,241,222,.16); }
   .card .icon {
     width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
@@ -113,6 +111,28 @@
   .work-header h1 { font-size:30px; letter-spacing:0; }
   .work-header p { color:#8EB69B; font-size:14px; line-height:1.6; margin-top:8px; }
   .wrap { padding-top:24px; padding-bottom:120px; }
+
+  /* Feedback only while pressing; no page entrances or idle motion. */
+  a[href], button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: transform 120ms cubic-bezier(.2,.75,.25,1);
+  }
+  a[href]:active, button:active { transform: scale(.97); }
+  a.card:active { background: rgba(218,241,222,.16); }
+  a[href]:focus-visible, button:focus-visible {
+    outline: 2px solid #daF1de;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a[href], button { transition: none; }
+    a[href]:active, button:active { transform: none; }
+  }
+  h1, .work-header h1 { letter-spacing: -.025em; }
+  .about, .tagline, .work-header p { max-inline-size: 65ch; }
+  .card .txt { font-variant-numeric: tabular-nums; }
+  .card .icon, .card img.avatar { flex-shrink: 0; }
+  .card .icon.art-tile { width: 48px; height: 48px; flex: 0 0 48px; }
 </style>
 </head>
 <body>
