@@ -128,6 +128,14 @@
   .card .txt { font-variant-numeric: tabular-nums; }
   .card .icon, .card img.avatar { flex-shrink: 0; }
   .card .icon.art-tile { width: 48px; height: 48px; flex: 0 0 48px; }
+  /* Site banner */
+  .site-banner { background:#fff; overflow:hidden; line-height:0; }
+  .site-banner img { display:block; width:100%; height:auto; }
+  @media (max-width:560px) {
+    .site-banner { height:150px; }
+    .site-banner img { width:auto; height:150px; max-width:none; margin-left:50%; transform:translateX(-50%); }
+  }
+  .monogram img { width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; }
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -135,10 +143,11 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
+<div class="site-banner"><img src="smiley-studio-banner.png" alt="Smiley Studio" width="2000" height="560"></div>
 <div class="wrap">
 
   <div class="profile" id="top">
-    <div class="monogram">S</div>
+    <div class="monogram"><img src="smilo-avatar.jpg" alt="Smilo" width="92" height="92"></div>
     <h1>SMILEY <span class="accent">STUDIO</span></h1>
     <div class="tagline">Gaming &bull; Tech &bull; Movies &mdash; all my channels in one place</div>
     <div class="about glass" id="about">
