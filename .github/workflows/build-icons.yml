@@ -1,0 +1,36 @@
+name: build-icons
+on:
+  push:
+    paths:
+      - .github/workflows/build-icons.yml
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install pillow
+        run: pip install --quiet pillow
+      - name: generate icons
+        run: |
+          python3 - <<'PY'
+          from PIL import Image, ImageFilter
+          src = Image.open('smilo-logo.png').convert('RGBA')
+          base = src.crop((16, 12, 136, 132))
+          def sharp(c, pct=110):
+              return c.filter(ImageFilter.UnsharpMask(radius=1.0, percent=pct, threshold=0))
+          base.resize((192, 192), Image.LANCZOS).save('icon-192.png', optimize=True)
+          base.resize((180, 180), Image.LANCZOS).convert('RGB').save('apple-touch-icon.png', optimize=True)
+          sharp(base.resize((32, 32), Image.LANCZOS), 120).save('favicon-32.png', optimize=True)
+          parts = [(48, 120), (32, 120), (16, 100)]
+          ims = [sharp(base.resize((s, s), Image.LANCZOS), p).convert('RGBA') for s, p in parts]
+          ims[0].save('favicon.ico', format='ICO', sizes=[(16, 16), (32, 32), (48, 48)], append_images=ims[1:])
+          PY
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add favicon.ico favicon-32.png apple-touch-icon.png icon-192.png
+          git diff --cached --quiet || git commit -m "Add Smilo favicon files"
+          git push
